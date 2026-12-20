@@ -1,0 +1,149 @@
+==================
+An empty file has no entries
+==================
+
+---
+
+(go_sum)
+
+==================
+A go.mod suffix and the first hash separator delimit their own leaves
+:cst
+==================
+  m v1.0.0/go.mod h1:x:y
+---
+
+0:0  - 0:24   go_sum
+0:2  - 0:24     entry
+0:2  - 0:3        path: module_path `m`
+0:4  - 0:17       version: version
+0:4  - 0:10         version_text `v1.0.0`
+0:10 - 0:17         "/go.mod"
+0:18 - 0:24       hash: hash
+0:18 - 0:20         algorithm `h1`
+0:20 - 0:21         ":"
+0:21 - 0:24         digest `x:y`
+
+==================
+Blank lines and repeated modules preserve distinct entries
+==================
+
+example.com/b v1.0.0 h1:abc
+
+example.com/b v1.0.0 h1:abc
+---
+
+(go_sum
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    hash: (hash
+      (algorithm)
+      (digest)))
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    hash: (hash
+      (algorithm)
+      (digest))))
+
+==================
+Only a final suffix splits the version and empty parts create no leaves
+:cst
+==================
+a /go.mod :
+b v/go.modx xyz
+c v/go.mod/go.mod h1:
+d /go/go.mod :x
+---
+
+0:0  - 3:15   go_sum
+0:0  - 0:11     entry
+0:0  - 0:1        path: module_path `a`
+0:2  - 0:9        version: version
+0:2  - 0:9          "/go.mod"
+0:10 - 0:11       hash: hash
+0:10 - 0:11         ":"
+1:0  - 1:15     entry
+1:0  - 1:1        path: module_path `b`
+1:2  - 1:11       version: version
+1:2  - 1:11         version_text `v/go.modx`
+1:12 - 1:15       hash: hash
+1:12 - 1:15         hash_text `xyz`
+2:0  - 2:21     entry
+2:0  - 2:1        path: module_path `c`
+2:2  - 2:17       version: version
+2:2  - 2:10         version_text `v/go.mod`
+2:10 - 2:17         "/go.mod"
+2:18 - 2:21       hash: hash
+2:18 - 2:20         algorithm `h1`
+2:20 - 2:21         ":"
+3:0  - 3:15     entry
+3:0  - 3:1        path: module_path `d`
+3:2  - 3:12       version: version
+3:2  - 3:5          version_text `/go`
+3:5  - 3:12         "/go.mod"
+3:13 - 3:15       hash: hash
+3:13 - 3:14         ":"
+3:14 - 3:15         digest `x`
+
+==================
+The second field is a version even if it resembles a hash
+==================
+example.com/b h1:abc
+---
+
+(go_sum
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    issue: (syntax_issue
+      (incomplete_syntax
+        (missing_hash)))))
+
+==================
+Missing and extra fields remain local to their entry
+==================
+a
+b v1 x y z
+c v2
+d v3 h1:
+---
+
+(go_sum
+  (entry
+    path: (module_path)
+    issue: (syntax_issue
+      (invalid_syntax
+        (missing_version)))
+    issue: (syntax_issue
+      (invalid_syntax
+        (missing_hash))))
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    hash: (hash
+      (hash_text))
+    issue: (syntax_issue
+      (invalid_syntax
+        (unexpected_field)))
+    issue: (syntax_issue
+      (invalid_syntax
+        (unexpected_field))))
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    issue: (syntax_issue
+      (invalid_syntax
+        (missing_hash))))
+  (entry
+    path: (module_path)
+    version: (version
+      (version_text))
+    hash: (hash
+      (algorithm))))
