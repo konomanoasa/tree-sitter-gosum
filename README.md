@@ -3,6 +3,7 @@
 [![CI](https://github.com/konomanoasa/tree-sitter-gosum/actions/workflows/ci.yaml/badge.svg)](https://github.com/konomanoasa/tree-sitter-gosum/actions/workflows/ci.yaml)
 [![crates.io](https://img.shields.io/crates/v/konomanoasa-tree-sitter-gosum)](https://crates.io/crates/konomanoasa-tree-sitter-gosum)
 [![npm](https://img.shields.io/npm/v/@konomanoasa/tree-sitter-gosum)](https://www.npmjs.com/package/@konomanoasa/tree-sitter-gosum)
+[![PyPI](https://img.shields.io/pypi/v/konomanoasa-tree-sitter-gosum)](https://pypi.org/project/konomanoasa-tree-sitter-gosum/)
 
 [Tree-sitter](https://tree-sitter.github.io/tree-sitter/) grammar for
 Go 1.27.5 module checksum files.
