@@ -1,5 +1,5 @@
 NAME := tree-sitter-gosum
-VERSION := 0.4.1
+VERSION := 0.4.2
 DESCRIPTION := Tree-sitter grammar for gosum.
 HOMEPAGE_URL := https://github.com/konomanoasa/tree-sitter-gosum
 
