@@ -49,6 +49,7 @@ test("A surrogate pair split across input buffers stays in one leaf", () => {
     ["m v123😀/go.mod h", "version_text", "v123😀"],
     ["m v h1😀:x", "algorithm", "h1😀"],
     ["m v :x😀", "digest", "x😀"],
+    ["m v :😀x", "digest", "😀x"],
     ["m v xy😀", "hash_text", "xy😀"],
   ]) {
     const root = parser.parse(source, null, { bufferSize: 8 }).rootNode;

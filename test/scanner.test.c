@@ -61,21 +61,26 @@ static void nul_is_part_of_a_field_before_unicode_space(void) {
 }
 
 static void split_pair_is_lookahead_only_after_a_decoding_error(void) {
-  const int32_t input[] = {0xdc00, 0xd83d, 0xde00, 'x'};
+  const int32_t inputs[][4] = {
+    {0xdc00, 0xd800, 0xdc00, 'x'},
+    {0xdfff, 0xdbff, 0xdfff, 'x'}
+  };
   const bool valid[TOKEN_COUNT] = {
     [INVALID_ENCODING] = true,
     [FIELD_TEXT] = true
   };
-  MockLexer mock = source(input, 4);
-  assert(tree_sitter_gosum_external_scanner_scan(NULL, &mock.lexer, valid));
-  assert(
-    mock.lexer.result_symbol == INVALID_ENCODING &&
-    mock.end == 1 &&
-    mock.offset == 3
-  );
-  mock = source(input + 1, 3);
-  assert(tree_sitter_gosum_external_scanner_scan(NULL, &mock.lexer, valid));
-  assert(mock.lexer.result_symbol == FIELD_TEXT && mock.end == 3);
+  for (size_t i = 0; i < sizeof(inputs) / sizeof(inputs[0]); ++i) {
+    MockLexer mock = source(inputs[i], 4);
+    assert(tree_sitter_gosum_external_scanner_scan(NULL, &mock.lexer, valid));
+    assert(
+      mock.lexer.result_symbol == INVALID_ENCODING &&
+      mock.end == 1 &&
+      mock.offset == 3
+    );
+    mock = source(inputs[i] + 1, 3);
+    assert(tree_sitter_gosum_external_scanner_scan(NULL, &mock.lexer, valid));
+    assert(mock.lexer.result_symbol == FIELD_TEXT && mock.end == 3);
+  }
 }
 
 static void

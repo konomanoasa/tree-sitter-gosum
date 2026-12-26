@@ -36,7 +36,7 @@ static bool consume_pair(TSLexer *lexer) {
 }
 
 static enum Token scan_part(TSLexer *lexer, const bool *valid) {
-  const bool version = valid[VERSION_TEXT] || valid[GO_MOD];
+  const bool version = valid[VERSION_TEXT];
   const bool head = valid[ALGORITHM] || valid[HASH_TEXT];
   bool first = true;
   bool damaged = false;
@@ -79,9 +79,7 @@ static enum Token scan_part(TSLexer *lexer, const bool *valid) {
     while (!field_end(lexer) && lexer->lookahead != ':') advance(lexer);
     return lexer->lookahead == ':' ? ALGORITHM : HASH_TEXT;
   }
-  if (valid[FIELD_TEXT]) return FIELD_TEXT;
-  if (valid[DIGEST]) return DIGEST;
-  return TOKEN_COUNT;
+  return valid[FIELD_TEXT] ? FIELD_TEXT : DIGEST;
 }
 
 static enum Token scan_token(TSLexer *lexer, const bool *valid) {
