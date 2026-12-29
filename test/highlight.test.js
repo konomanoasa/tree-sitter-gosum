@@ -81,13 +81,13 @@ test("the CLI highlighter accepts the configured Tree-sitter and Neovim captures
     [
       "highlight",
       "--check",
-      "--quiet",
-      "--grammar-path",
-      ".",
-      "--config-path",
-      runner.configPath,
       "--captures-path",
       captures,
+      "--config-path",
+      runner.configPath,
+      "--scope",
+      "source.gosum",
+      "--quiet",
     ],
     { input: "example.com/m v1.0.0 h1:abc" },
   );

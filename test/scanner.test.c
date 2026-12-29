@@ -1,5 +1,6 @@
-#include "../src/scanner.c"
 #include <assert.h>
+
+#include "../src/tree_sitter/parser.h"
 
 typedef struct {
   TSLexer lexer;
@@ -36,6 +37,8 @@ static MockLexer source(const int32_t *input, size_t length) {
     .input = input,
     .length = length};
 }
+
+#include "../src/scanner.c"
 
 static void version_lookahead_preserves_a_terminal_suffix(void) {
   const int32_t input[] = {'v', '/', 'g', 'o', '.', 'm', 'o', 'd', 'x'};

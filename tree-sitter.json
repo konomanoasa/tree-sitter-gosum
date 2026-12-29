@@ -3,7 +3,7 @@
   "grammars": [
     {
       "name": "gosum",
-      "title": "Go Module Checksums",
+      "title": "gosum",
       "scope": "source.gosum",
       "path": ".",
       "file-types": ["go.sum"],
